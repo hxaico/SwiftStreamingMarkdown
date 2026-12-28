@@ -171,7 +171,7 @@ final class LaTexPreProcessorTests: XCTestCase {
     ```
 
     ```blockmath
-    f^\\prime(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}
+    f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}
     ```
 
     ```blockmath
@@ -258,7 +258,7 @@ final class LaTexPreProcessorTests: XCTestCase {
     let processed = preprocessor.process(input: text)
     let expected = """
     ```blockmath
-    \\varphi(x) = f(x) - (f(a) + f^\\prime(a)(x-a)).
+    \\varphi(x) = f(x) - (f(a) + f'(a)(x-a)).
     ```
 
     - Vector `\\(\\vec{FA} = (a+c,0)\\)`
@@ -353,13 +353,15 @@ final class LaTexPreProcessorTests: XCTestCase {
     XCTAssertEqual(processed, expected)
   }
 
-  func testTextCommandsAreLeftToTheRenderer() {
+  func testTextCommandsAndApostrophesAreLeftToTheRenderer() {
     let formulas = [
       "\\text{speed of light}",
+      "\\text{Newton's second law}",
       "\\textbf{v}",
       "\\textit{v}",
       "\\textrm{v}",
-      "\\textstyle\\sum_{i=1}^{n} i"
+      "\\textstyle\\sum_{i=1}^{n} i",
+      "(fg)' = f'g + fg'"
     ]
     for formula in formulas {
       XCTAssertEqual(preprocessor.processInlineMath(input: "\\(\(formula)\\)"), "`\\(\(formula)\\)`")

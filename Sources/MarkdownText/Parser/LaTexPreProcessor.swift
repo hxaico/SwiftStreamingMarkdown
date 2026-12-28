@@ -374,7 +374,6 @@ fileprivate extension String {
       .replacingOperatorName()
       .replacingfrac()
       .replacingFracShorthand()
-      .replacingPrime()
       .replacingVector()
       .replacingImplies()
       .replacingHarpoons()
@@ -463,11 +462,6 @@ fileprivate extension String {
     guard let regex = try? NSRegularExpression(pattern: #"\\frac(\d|\\+[a-zA-Z]+)(\d|\\+[a-zA-Z]+)"#) else { return self }
     let range = NSRange(startIndex..., in: self)
     return regex.stringByReplacingMatches(in: self, range: range, withTemplate: "\\\\frac{$1}{$2}")
-  }
-
-  /// Replacing `'` which is unsupported into `^prime`
-  func replacingPrime() -> String {
-    return replacingOccurrences(of: "'", with: "^\\prime")
   }
 
   /// Replacing `overrightarrow` which is unsupported into `vec`
