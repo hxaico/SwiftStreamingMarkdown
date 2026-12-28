@@ -372,10 +372,8 @@ fileprivate extension String {
       .replacingNotEquiv()
       .replacingPmod()
       .replacingOperatorName()
-      .replacingTextCommand()
       .replacingfrac()
       .replacingFracShorthand()
-      .replacingPrime()
       .replacingVector()
       .replacingImplies()
       .replacingHarpoons()
@@ -453,11 +451,6 @@ fileprivate extension String {
     return nil
   }
 
-  /// iosMath does not support amsmath `\text`; map to `\mathrm` which renders roman text in math mode.
-  func replacingTextCommand() -> String {
-    return replacingOccurrences(of: "\\text", with: "\\mathrm")
-  }
-
   /// Replacing `dfrac` and `tfrac` which are unsupported into simple `frac`
   func replacingfrac() -> String {
     return replacingOccurrences(of: "\\dfrac", with: "\\frac")
@@ -469,11 +462,6 @@ fileprivate extension String {
     guard let regex = try? NSRegularExpression(pattern: #"\\frac(\d|\\+[a-zA-Z]+)(\d|\\+[a-zA-Z]+)"#) else { return self }
     let range = NSRange(startIndex..., in: self)
     return regex.stringByReplacingMatches(in: self, range: range, withTemplate: "\\\\frac{$1}{$2}")
-  }
-
-  /// Replacing `'` which is unsupported into `^prime`
-  func replacingPrime() -> String {
-    return replacingOccurrences(of: "'", with: "^\\prime")
   }
 
   /// Replacing `overrightarrow` which is unsupported into `vec`

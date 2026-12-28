@@ -159,7 +159,7 @@ final class LaTexPreProcessorTests: XCTestCase {
     ```
 
     ```blockmath
-    \\mathrm{Mass-Energy Equivalence: } E = mc^2
+    \\text{Mass-Energy Equivalence: } E = mc^2
     ```
 
     ```blockmath
@@ -171,7 +171,7 @@ final class LaTexPreProcessorTests: XCTestCase {
     ```
 
     ```blockmath
-    f^\\prime(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}
+    f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}
     ```
 
     ```blockmath
@@ -204,7 +204,7 @@ final class LaTexPreProcessorTests: XCTestCase {
     This double integral:
     - Sweeps across a rectangular region from `\\( x = 0 \\)` to `\\( \\pi \\)`, and `\\( y = 1 \\)` to `\\( e \\)`
     - Combines a sine of a product `\\( xy \\)`, a logarithmic denominator, and a cosine term multiplied by a polynomial
-    - Is a great example of how calculus can get delightfully `\\( \\mathrm{tangled} \\)`
+    - Is a great example of how calculus can get delightfully `\\( \\text{tangled} \\)`
     """
     XCTAssertEqual(processed, expected)
   }
@@ -218,7 +218,7 @@ final class LaTexPreProcessorTests: XCTestCase {
     - Therefore the ring’s acceleration is
       \\[
         a_{\\rm ring} = \\frac{F}{m} = (k-1)\\,g
-        \\quad\\mathrm{(upward).}
+        \\quad\\text{(upward).}
       \\]
     """
     let processed = preprocessor.processBlockMath(input: text)
@@ -230,7 +230,7 @@ final class LaTexPreProcessorTests: XCTestCase {
     - Therefore the ring’s acceleration is
       ```blockmath
         a_{\\rm ring} = \\frac{F}{m} = (k-1)\\,g
-        \\quad\\mathrm{(upward).}
+        \\quad\\text{(upward).}
       ```
     """
     XCTAssertEqual(expected, processed)
@@ -258,7 +258,7 @@ final class LaTexPreProcessorTests: XCTestCase {
     let processed = preprocessor.process(input: text)
     let expected = """
     ```blockmath
-    \\varphi(x) = f(x) - (f(a) + f^\\prime(a)(x-a)).
+    \\varphi(x) = f(x) - (f(a) + f'(a)(x-a)).
     ```
 
     - Vector `\\(\\vec{FA} = (a+c,0)\\)`
@@ -351,6 +351,22 @@ final class LaTexPreProcessorTests: XCTestCase {
       customExtension: nil
     )
     XCTAssertEqual(processed, expected)
+  }
+
+  func testTextCommandsAndApostrophesAreLeftToTheRenderer() {
+    let formulas = [
+      "\\text{speed of light}",
+      "\\text{Newton's second law}",
+      "\\textbf{v}",
+      "\\textit{v}",
+      "\\textrm{v}",
+      "\\textstyle\\sum_{i=1}^{n} i",
+      "(fg)' = f'g + fg'"
+    ]
+    for formula in formulas {
+      XCTAssertEqual(preprocessor.processInlineMath(input: "\\(\(formula)\\)"), "`\\(\(formula)\\)`")
+      XCTAssertEqual(preprocessor.processBlockMath(input: "\\[\(formula)\\]"), "```blockmath\n\(formula)\n```")
+    }
   }
 
   func testOperatorNameSanitization() {
