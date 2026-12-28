@@ -372,7 +372,6 @@ fileprivate extension String {
       .replacingNotEquiv()
       .replacingPmod()
       .replacingOperatorName()
-      .replacingTextCommand()
       .replacingfrac()
       .replacingFracShorthand()
       .replacingPrime()
@@ -451,11 +450,6 @@ fileprivate extension String {
       index = text.index(after: index)
     }
     return nil
-  }
-
-  /// iosMath does not support amsmath `\text`; map to `\mathrm` which renders roman text in math mode.
-  func replacingTextCommand() -> String {
-    return replacingOccurrences(of: "\\text", with: "\\mathrm")
   }
 
   /// Replacing `dfrac` and `tfrac` which are unsupported into simple `frac`
